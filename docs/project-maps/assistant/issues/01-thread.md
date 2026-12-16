@@ -10,7 +10,7 @@ Which system owns a conversation started on desktop and continued on iPhone?
 
 ## Answer
 
-Use one ordinary thread in a dedicated assistant project on an existing T3 host. For a live integration, bind by environment, project and thread ID. A title is a label. If the binding disappears, show it as unavailable and require explicit rebinding. Never choose a similar thread or create a replacement silently.
+Use one ordinary thread in a dedicated assistant project on one reachable T3 server. Run trials under the [isolated identity](02-access.md). For a live integration, bind by environment, project and thread ID. A title is a label. If the binding disappears, show it as unavailable and require explicit rebinding. Never choose a similar thread or create a replacement silently.
 
 T3 owns history, dispatch, run state, approvals and delegation. Both native clients talk directly to T3. The first companion reads a [local note](11-note.md). A phone message bypasses Threadkeep entirely, so any guarantee that depends on intercepting that message is invalid.
 

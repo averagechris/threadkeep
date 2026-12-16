@@ -12,6 +12,8 @@ Can an iPhone continue the same assistant thread, with the chosen recall behavio
 
 Use the [access boundary](02-access.md). Record the T3 server, iOS app and provider versions, connection method, effective mode and outcome for each case. Use the normal remote pairing path. No Threadkeep process runs during this test.
 
+Record whether T3 Desktop or a standalone service owns the server. Keep that process running and verify that both clients see the same environment. Quitting [T3 Desktop](https://github.com/pingdotgg/t3code/blob/v0.1.16/apps/desktop/src/app/DesktopLifecycle.ts#L96-L113) can stop its embedded backend even while the host is awake. A separately launched server may have a different data directory. Do not point competing servers at the same state. Test server shutdown separately from sleep.
+
 1. In the dedicated project, start a desktop thread about a fictional build. Ask for a unique reference. With the host awake and reachable, switch the phone to cellular, open that existing thread and ask a follow-up. Check the same thread identity on desktop, one request and one answer.
 2. Change an approved fixture note outside the transcript. Ask for its new value without giving it away. Repeat after reopening and after context compaction if supported. Record history continuity separately from fresh recall. An explicit reread is a different result from automatic recall.
 3. Disconnect the host before a send. Observe the phone, restore connectivity and inspect T3 history before retrying. Record whether the message was queued, rejected or ambiguous. Never assume delivery. During a running turn, reconnect without sending. Confirm that the native clients agree on the run state.
