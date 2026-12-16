@@ -1,4 +1,4 @@
-# First integration
+# Local commitments
 
 Type: research
 Status: resolved
@@ -6,7 +6,7 @@ Blocked by: none
 
 ## Question
 
-What data does the desktop companion need for a useful first view?
+Where do explicit follow-ups live alongside shared chat?
 
 ## Answer
 
@@ -16,4 +16,4 @@ Use a stable reference, next action, state, last observation and a human-readabl
 
 For the trial, only the main assistant edits the note with permission. No background or child writers. If edits conflict or evidence is missing, stop and ask. A stale snapshot is historical evidence only. The view shows when it last read the file and each item’s observation time. Invalid or missing data yields an unavailable state, never “all done.”
 
-Read only the user-selected file. Render escaped text with no scripts from notes, arbitrary links, raw HTML, file includes or network fetches. Never feed note text back as instructions. Use a manual source locator before adding deep links. No database, listener, private RPC or new scheduler. The note contains work data and stays outside the repo.
+Read only the user-selected file. Render escaped text with no scripts from notes, arbitrary links, raw HTML, file includes or network fetches. Never feed note text back as instructions. Use a manual source locator before adding deep links. This optional list needs no database, listener, private RPC or new scheduler. The note contains work data and stays outside the repo.

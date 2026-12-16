@@ -10,12 +10,8 @@ What may the assistant do while the user is away?
 
 ## Answer
 
-Support investigation, drafting and specific outbound actions permitted in advance. The user chooses which actions qualify. No rule is enabled by this plan. A mention, review request, worker reply or model suggestion cannot grant authority.
+Support investigation, drafting and specific outward actions permitted in advance. A mention, review request, worker or chat message cannot authorize a post. Start with [one scheduled update](14-first-action.md). No rule is enabled here.
 
-An example rule might allow one status reply to the same conversation on a named project. That leaves posting elsewhere, approving a change and merging it outside the rule. Match the account, source, destination, action, permitted content, frequency and expiry. Show a plain-language preview of the limits and a way to pause all sends.
+A separate sender checks the current user-controlled rule just before publishing. Only that sender can use the publishing credential. The assistant, its workers and their tools must lack equivalent access. An ordinary T3 chat message is distinct from posting to an outside destination.
 
-Require an independent check at the moment of action. Only a narrow sender may hold write access. The assistant, its workers and any other route through tools, shell or browser must lack equivalent access. If the environment cannot enforce this, keep drafts private. A separate window cannot police messages sent through T3.
-
-Read current rules from user-controlled storage that the assistant cannot edit. Recheck the original request and target. Reject missing, changed, ambiguous, paused or expired permission. On unknown delivery, reconcile against the destination before considering another attempt. Keep a minimal private record of the source, rule version, decision and outcome. Never store credentials or raw conversation text in that record.
-
-The [first action](14-first-action.md) and [simulated sender](15-sender.md) remain open. Live sending needs separate authorization.
+Pause, revocation, missing evidence and an unreadable or changed rule leave a private draft. An uncertain delivery requires checking the destination before any retry. Record only the schedule slot, rule version, decision and receipt reference privately. Before live use, decide how to store and revoke the narrow credential and demonstrate that no equivalent publishing path is available to the assistant.

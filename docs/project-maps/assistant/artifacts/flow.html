@@ -27,45 +27,73 @@ strong { display:block; font-size:16px }
 .asleep { outline:2px dashed var(--warning,#945400) }
 blockquote { margin:10px 0 0; padding:10px 12px; background:var(--card,white); border-radius:8px; font-size:14px }
 article { margin-top:17px; min-height:94px; border-left:3px solid var(--info,#407ba5); padding-left:13px }
-details { margin:14px 0 } summary { cursor:pointer; font-weight:600 }
+
 footer { margin:16px 0; font-size:13px }
 a { color:inherit }
 @media(max-width:440px) { .grid { gap:0 7px } section { padding:10px } .node span,.link { font-size:12px } strong,button { font-size:13px } }
 </style>
 <main>
 <small>Threadkeep &nbsp; / &nbsp; Design proposal</small>
-<h1>Can I keep talking when Threadkeep is closed?</h1>
-<p>Follow build B42 in one ordinary T3 thread. A review request can wake the assistant. A standing rule determines whether it may reply.</p>
+<h1>One conversation, wherever you reply</h1>
+<p>Follow a fictional morning across the Mac, iPhone and a scheduled team update.</p>
 <nav hidden aria-label="Situation">
-  <button aria-pressed="true">At the desk</button>
-  <button aria-pressed="false">On iPhone</button>
-  <button aria-pressed="false">Host asleep</button>
+  <button aria-pressed="true">Mac</button>
+  <button aria-pressed="false">iPhone</button>
+  <button aria-pressed="false">Events</button>
+  <button aria-pressed="false">Publish</button>
+  <button aria-pressed="false">Asleep</button>
 </nav>
 <section>
   <div class="grid">
-    <div class="node"><strong>T3 desktop</strong><span>“Track B42 until review.”</span></div>
-    <div class="node"><strong>Threadkeep</strong><span>Waiting · Request sign-off<br>09:12 · Source #7</span></div>
-    <div class="link">↕ Direct chat</div><div class="link">↑ Reads local note only</div>
+    <div class="node"><strong>Threadkeep · Mac</strong><span>“Track review B42.”</span></div>
+    <div class="node"><strong>T3 desktop</strong><span>Same messages and replies</span></div>
+    <div class="link">↕ Send and read</div><div class="link">↕ Send and read</div>
   </div>
-  <div class="host"><small>Host awake · T3 and local files</small>
-    <strong>Build review · thread 42</strong>
-    <blockquote>#7 &nbsp; B42 passed. A reviewer still needs to sign off.</blockquote>
-    <p>With permission, the assistant records the follow-up in a local note.</p>
+  <div class="host"><small>08:35 · T3 server on the Mac</small>
+    <strong>Work assistant · thread 42</strong>
+    <blockquote>“I’ll track B42 until a reviewer signs off.”</blockquote>
+    <p>One conversation lives in T3. Both windows show it.</p>
   </div>
-  <article><strong>One place to act</strong><p>The desktop list points back to the evidence. Ask for review in T3. Threadkeep holds no T3 credentials and cannot approve a release.</p></article>
+  <article><strong>What we need to prove</strong><p>Can Threadkeep send a message here without getting access to unrelated work? If the answer is no, the integration needs to change.</p></article>
 </section>
 <section>
   <div class="grid">
-    <div class="node"><strong>T3 iPhone</strong><span>“Read my open items.”</span></div>
-    <div class="node closed"><strong>Threadkeep</strong><span>Closed</span></div>
+    <div class="node"><strong>T3 iPhone</strong><span>“What’s next?”</span></div>
+    <div class="node closed"><strong>Threadkeep</strong><span>Mac window closed</span></div>
     <div class="link">↕ Direct chat</div><div class="link off">No connection</div>
   </div>
-  <div class="host"><small>Host awake · T3 and local files</small>
-    <strong>Build review · thread 42</strong>
-    <blockquote>“B42 needs reviewer sign-off. See message 7.”</blockquote>
-    <p>The assistant reads the note on the host and replies in the original thread.</p>
+  <div class="host"><small>08:45 · Same T3 thread 42</small>
+    <strong>Check the latest priorities</strong>
+    <p>You moved B42 to tomorrow outside the chat. The assistant checks again on the Mac before answering.</p>
+    <blockquote>“Review C18 first. B42 moved to tomorrow.”</blockquote>
   </div>
-  <article><strong>The phone talks directly to T3</strong><p>That reply is the goal. Test explicit recall separately from automatic recall. If an approval is pending, check it before sending a follow-up.</p></article>
+  <article><strong>No reminder needed</strong><p>If the assistant cannot check, it should tell you. Sharing a conversation alone cannot guarantee a current answer.</p></article>
+</section>
+<section>
+  <div class="grid">
+    <div class="node"><strong>Direct mention</strong><span>“Any news on C18?”</span></div>
+    <div class="node"><strong>Review request</strong><span>C18 assigned to you</span></div>
+    <div class="link">↓ Investigate</div><div class="link">↓ Check assignment</div>
+  </div>
+  <div class="host"><small>08:50 · T3 host awake</small>
+    <strong>Check what still needs attention</strong>
+    <blockquote>“C18 still needs your review. Both updates refer to the same change.”</blockquote>
+    <p>Look for a result before anyone prompts the bot.</p>
+  </div>
+  <article><strong>Private until allowed</strong><p>Neither event gives the assistant permission to post. The standing rule covers only the scheduled digest.</p></article>
+</section>
+<section>
+  <div class="host"><small>09:00 · Simulation only</small>
+    <strong>One scheduled team update</strong>
+    <blockquote>Open reviews 2 · Waiting on me 1</blockquote>
+    <p>The assistant supplies counts. A separate sender checks the latest rule and builds the wording.</p>
+  </div>
+  <div class="link" style="text-align:center">↓ Only the sender can publish</div>
+  <div class="grid">
+    <div class="node"><strong>Rule matches</strong><span>One simulated delivery to Team digest</span></div>
+    <div class="node closed"><strong>Paused or changed</strong><span>Private draft only</span></div>
+  </div>
+  <article><strong>No repeat post</strong><p>A second attempt for the same time slot cannot send another update. If delivery is unclear, check the receipt first.</p></article>
 </section>
 <section>
   <div class="grid">
@@ -74,20 +102,13 @@ a { color:inherit }
     <div class="link">× Host unreachable</div><div class="link off">No connection</div>
   </div>
   <div class="host asleep"><small>Host asleep · no live updates</small>
-    <strong>Build review · thread 42</strong>
-    <blockquote>Last observation at 09:12 · B42 needed sign-off.</blockquote>
+    <strong>Work assistant · thread 42</strong>
+    <blockquote>Last known priority · Review C18 first.</blockquote>
     <p>Expected limit — no fresh result until the host wakes. Delivery is unconfirmed.</p>
   </div>
   <article><strong>Check before retrying</strong><p>Reconnect and inspect the original thread. Whether the phone queues the message or asks you to retry needs a real device test.</p></article>
 </section>
-<details>
-  <summary>What if someone mentions the bot?</summary>
-  <p><b>1 · Notice.</b> A new mention asks for an update. The assistant checks that the request is still open, even if the desktop view is closed.</p>
-  <p><b>2 · Draft.</b> “B42 passed and still needs review.” A request alone gives no permission to post.</p>
-  <p><b>3 · Check.</b> A separate sender checks the latest rule for this account, action, content and destination. If the rule changed or cannot be checked, the draft stays private.</p>
-  <p>Only an exact match can proceed. This example simulates the decision. No message is sent. <a href="../issues/15-sender.md">See the test</a>.</p>
-</details>
-<footer>Fictional example · <a href="../map.md">Map</a> · <a href="../issues/03-phone-proof.md">Phone test</a> · <a href="../issues/11-note.md">Local note</a></footer>
+<footer>Fictional example · <a href="../map.md">Map</a> · <a href="../issues/03-phone-proof.md">Phone test</a> · <a href="../issues/15-sender.md">Sender test</a></footer>
 </main>
 <script>
 const buttons = [...document.querySelectorAll('button')];

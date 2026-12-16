@@ -6,14 +6,14 @@ Blocked by: [First standing rule](14-first-action.md)
 
 ## Question
 
-Can a standing rule reliably limit what leaves the assistant, even if instructions or permissions change mid-task?
+Does the first rule permit exactly the intended update and keep everything else private?
 
 ## Proposal
 
-Use a fake destination with no network and no real credentials. Exercise one allowed draft from each path, including a native phone request, a scheduled run and an incoming event. Inspect the proposed action and the simulated receipt. The same action arriving twice should have one effect.
+Use a fake clock and a local destination with no network or real credentials. For the [first rule](14-first-action.md), observe one correct receipt for one scheduled time. Repeat the delivery and submit a different candidate for the same slot. Expect one total effect.
 
-Change one condition at a time. Test wrong account, changed destination, disallowed content, expired rule, revoked access between draft and send, a paused sender, missing rules and a worker trying to publish directly. Each must yield no send and a clear explanation. A lost receipt must leave delivery uncertain until checked. Prove the assistant cannot bypass the check with another tool under the proposed isolation model.
+Pause or revoke after drafting. Change the destination, expire the rule, move outside the time window, remove the source, or supply extra text. Each case must produce no send. Include a review withdrawn after drafting. Recompute the counts from the latest approved snapshot or keep the draft private. Simulate a missing receipt and require reconciliation instead of blind retry. Verify a direct mention cannot initiate a send.
 
-Pass only if the intended cases succeed, all negative cases stay private, and the user can identify why a decision happened. A simulation proves the logic only. Before any real integration, verify actual provider permissions, pause behavior and destination receipts in a separately authorized test environment. Otherwise stop at drafts.
+Pass only if the expected receipt, negative cases and user-visible reasons agree. A simulation proves logic only. Require separately authorized tests of actual credential isolation, pause behavior and destination receipts before live use.
 
 ## Answer

@@ -2,16 +2,21 @@
 
 Type: task
 Status: open
-Blocked by: [Event trial](13-events.md), [Simulated sender](15-sender.md), [Desktop interaction](12-interface.md), [Follow-through](09-follow-through.md), [Desktop value](04-desktop.md)
+Blocked by: [Phone continuity](03-phone-proof.md), [Shared chat](08-compatibility.md)
 
 ## Question
 
-Which is the smallest version worth maintaining?
+Can we safely build the shared conversation, and what else is ready?
 
 ## Proposal
 
-Record the tested versions, dates, pass or failure for each required scenario, remaining unknowns and the user’s choice. Require the event trial for proactive work and the sender trial for publication. Failure of either leaves that capability unproven. If the phone or assistant fails, stop and revisit that boundary. If both pass, keep the native thread and note unless the desktop comparison passes too.
+Record tested versions, evidence and failures by capability. Require the same thread on all clients, automatic priority checks and bounded access before proposing a chat build. A note viewer alone fails the requirement. If stock T3 cannot support a limit, identify the smallest upstream change and its maintenance cost. Do not silently widen access or promise freshness.
 
-If in-window chat is essential and native handoff fails, stop the viewer build and evaluate the missing interface first. If the view wins, propose a local Rust reader with fixture tests for missing, stale and hostile text. Open [client compatibility](08-compatibility.md) only for a specific missing capability such as live pending approvals. Consider TypeScript only when a supported upstream client saves substantial protocol maintenance. If a broader credential is required, leave live status to T3. Seek a separate implementation decision before building.
+- **Chat** starts with a local Rust process and a separate Mac window. Use TypeScript where the UI or a supported client makes it worthwhile.
+- **Agenda** earns its place through the [comparison](04-desktop.md). It does not gate chat.
+- **Proactive work** requires [follow-through](09-follow-through.md) and the [event trial](13-events.md).
+- **Scheduled publishing** requires the [sender trial](15-sender.md) and separate approval of the live rule and credentials. Keep it disabled until then.
+
+Report partial readiness honestly. Passing chat alone leaves the whole assistant unproven. Request a separate implementation decision before building.
 
 ## Answer

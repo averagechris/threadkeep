@@ -1,17 +1,15 @@
 # Desktop interaction
 
 Type: grilling
-Status: open
+Status: resolved
 Blocked by: none
 
 ## Question
 
-Does the desktop window need to send messages to the same assistant, or can it hand the conversation back to native T3?
-
-## Proposal
-
-Start with an agenda and a source locator. T3 already knows how to send a message, handle a pending approval and show partial replies. If typing into Threadkeep is essential, treat that as a different access decision. A file viewer alone cannot do it.
-
-First test a native handoff to the exact thread with a user-reviewed draft. If that falls short, document which operation is missing and check for an upstream interface limited to that conversation. Never turn a note into a command queue. Do not request a general session to simplify the UI.
+Can a desktop list that opens T3 for replies satisfy the product goal?
 
 ## Answer
+
+No. The Mac window must show and send messages in the same T3 thread as iPhone and T3 desktop. One shared transcript matters more than an extra dashboard. Keep native approvals in T3 for the first slice. Clearly indicate when an approval is waiting and block ordinary sends from Threadkeep in that state.
+
+[Shared chat](08-compatibility.md) must pass. A file-only reader and a link back to T3 are useful comparison tools only. The [agenda comparison](04-desktop.md) decides whether to include an additional list.
