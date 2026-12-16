@@ -1,0 +1,3 @@
+lints = [
+  { name = "flake checks", command = "nix flake check" },
+]

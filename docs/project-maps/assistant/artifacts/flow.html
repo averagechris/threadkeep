@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Threadkeep · One conversation</title>
+<style>
+body { margin:0; color:var(--foreground,#192d38); font:15px/1.48 var(--font-sans,system-ui) }
+main { max-width:740px; margin:auto }
+@media screen { body:not(.embedded) main { width:calc(100% - 32px); margin:24px auto } }
+* { box-sizing:border-box }
+h1 { font-size:clamp(22px,4vw,29px); line-height:1.18; letter-spacing:-.035em; margin:6px 0 12px }
+p { margin:5px 0 }
+small { font:600 11px/1.5 var(--font-mono,monospace); letter-spacing:.085em; text-transform:uppercase }
+nav:not([hidden]) { display:grid; grid-template-columns:repeat(6,1fr); gap:5px; margin:18px 0 14px }
+button { border:1px solid var(--border,#cad2da); border-radius:9px; color:inherit; background:transparent; flex:1; font:inherit; font-weight:600; font-size:14px; cursor:pointer; padding:10px 3px }
+button[aria-pressed=true] { background:var(--foreground,#183143); color:var(--background,white) }
+section { border-radius:var(--radius,14px); border:1px solid var(--border,#cfd7dd); padding:16px }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; text-align:center }
+.node { border:1px solid var(--success,#00826f); background:color-mix(in srgb,var(--success,#00826f) 7%,transparent); border-radius:10px; padding:12px 6px }
+strong { display:block; font-size:16px }
+.node span { font-size:13px }
+.closed { border:1px dashed var(--muted-foreground,#687788); background:transparent }
+.link { font-size:12px; padding:9px 0 }
+.off { color:var(--muted-foreground,#596774); text-decoration:underline dashed; text-underline-offset:4px }
+.host { padding:14px; border-radius:10px; background:var(--secondary,#eff3f6) }
+.host strong { font-size:18px; letter-spacing:-.025em }
+.asleep { outline:2px dashed var(--warning,#945400) }
+blockquote { margin:10px 0 0; padding:10px 12px; background:var(--card,white); border-radius:8px; font-size:14px }
+article { margin-top:17px; min-height:94px; border-left:3px solid var(--info,#407ba5); padding-left:13px }
+
+footer { margin:16px 0; font-size:13px }
+a { color:inherit }
+@media(max-width:520px) { nav:not([hidden]) { grid-template-columns:repeat(3,1fr) } }
+@media(max-width:440px) { .grid { gap:0 7px } section { padding:10px } .node span,.link { font-size:12px } strong,button { font-size:13px } }
+</style>
+<main>
+<small>Threadkeep &nbsp; / &nbsp; Design proposal</small>
+<h1>When should your assistant interrupt you?</h1>
+<p>A change you weren’t tagged on could affect a client demo. Change the circumstances to see what the assistant should do.</p>
+<nav hidden aria-label="Situation">
+  <button aria-pressed="true">Heads-up</button>
+  <button aria-pressed="false">Mac</button>
+  <button aria-pressed="false">iPhone</button>
+  <button aria-pressed="false">Events</button>
+  <button aria-pressed="false">Publish</button>
+  <button aria-pressed="false">Asleep</button>
+</nav>
+<section>
+  <div class="grid">
+    <div class="node"><strong>10:00 · Client demo</strong><span>You promised to show saved filters in preview.</span></div>
+    <div class="node"><strong>09:15 · Untagged PR</strong><span>A rollback merged. It could disable saved filters.</span></div>
+  </div>
+  <div class="link" style="text-align:center">↓ 09:18 · Check the deployment and calendar</div>
+  <div class="host">
+    <label for="target"><strong>What did the assistant verify?</strong></label>
+    <select id="target" style="font:inherit;padding:7px;width:100%;margin-top:8px;color:inherit;background:var(--card,white);border:1px solid var(--border,#bcc7cc);border-radius:6px">
+      <option>Preview affected · demo still on</option>
+      <option>Only training affected</option>
+      <option>Preview affected · demo canceled</option>
+    </select>
+    <div aria-live="polite">
+      <div class="outcome">
+        <article><strong>09:20 · Alert privately</strong>
+          <blockquote>“The preview rollback disabled saved filters for your 10:00 demo. You can switch to the recording until 09:50.”</blockquote>
+          <p>Evidence in the private thread · demo invite, earlier chat and deployment record.</p>
+        </article>
+      </div>
+      <div class="outcome" hidden>
+        <article><strong>Stay quiet</strong><p>The feature name matches, but the demo environment is unaffected. There is no reason to change the demo.</p></article>
+      </div>
+      <div class="outcome" hidden>
+        <article><strong>Drop the warning</strong><p>The rollback is real. The calendar shows the meeting was canceled, so the recording deadline no longer matters.</p></article>
+      </div>
+    </div>
+  </div>
+  <p><small>Private alert only</small><br>No one tagged you. No team message was sent. The test is whether you still have time to choose.</p>
+</section>
+<section>
+  <div class="grid">
+    <div class="node"><strong>Threadkeep · Mac</strong><span>“Track review B42.”</span></div>
+    <div class="node"><strong>T3 desktop</strong><span>Same messages and replies</span></div>
+    <div class="link">↕ Send and read</div><div class="link">↕ Send and read</div>
+  </div>
+  <div class="host"><small>08:35 · T3 server on the Mac</small>
+    <strong>Work assistant · thread 42</strong>
+    <blockquote>“I’ll track B42 until a reviewer signs off.”</blockquote>
+    <p>One conversation lives in T3. Both windows show it.</p>
+  </div>
+  <article><strong>What we need to prove</strong><p>Can Threadkeep send a message here without getting access to unrelated work? If the answer is no, the integration needs to change.</p></article>
+</section>
+<section>
+  <div class="grid">
+    <div class="node"><strong>T3 iPhone</strong><span>“What’s next?”</span></div>
+    <div class="node closed"><strong>Threadkeep</strong><span>Mac window closed</span></div>
+    <div class="link">↕ Direct chat</div><div class="link off">No connection</div>
+  </div>
+  <div class="host"><small>08:45 · Same T3 thread 42</small>
+    <strong>Check the latest priorities</strong>
+    <p>You moved B42 to tomorrow outside the chat. The assistant checks again on the Mac before answering.</p>
+    <blockquote>“Review C18 first. B42 moved to tomorrow.”</blockquote>
+  </div>
+  <article><strong>No reminder needed</strong><p>If the assistant cannot check, it should tell you. Sharing a conversation alone cannot guarantee a current answer.</p></article>
+</section>
+<section>
+  <div class="grid">
+    <div class="node"><strong>Direct mention</strong><span>“Any news on C18?”</span></div>
+    <div class="node"><strong>Review request</strong><span>C18 assigned to you</span></div>
+    <div class="link">↓ Investigate</div><div class="link">↓ Check assignment</div>
+  </div>
+  <div class="host"><small>08:50 · T3 host awake</small>
+    <strong>Check what still needs attention</strong>
+    <blockquote>“C18 still needs your review. Both updates refer to the same change.”</blockquote>
+    <p>Look for a result before anyone prompts the bot.</p>
+  </div>
+  <article><strong>Private until allowed</strong><p>Neither event gives the assistant permission to post. The standing rule covers only the scheduled digest.</p></article>
+</section>
+<section>
+  <div class="host"><small>09:00 · Simulation only</small>
+    <strong>One scheduled team update</strong>
+    <blockquote>Open reviews 2 · Waiting on me 1</blockquote>
+    <p>A separate sender checks the rule, counts reviews from the approved source and fills a fixed template. The bot cannot change the message.</p>
+  </div>
+  <div class="link" style="text-align:center">↓ Only the sender can publish</div>
+  <div class="grid">
+    <div class="node"><strong>Rule matches</strong><span>One simulated delivery to Team digest</span></div>
+    <div class="node closed"><strong>Paused or changed</strong><span>Private draft only</span></div>
+  </div>
+  <article><strong>No repeat post</strong><p>A second attempt for the same time slot cannot send another update. If delivery is unclear, check the receipt first.</p></article>
+</section>
+<section>
+  <div class="grid">
+    <div class="node"><strong>T3 iPhone</strong><span>Try a follow-up</span></div>
+    <div class="node closed"><strong>Threadkeep</strong><span>Closed</span></div>
+    <div class="link">× Host unreachable</div><div class="link off">No connection</div>
+  </div>
+  <div class="host asleep"><small>Host asleep · no live updates</small>
+    <strong>Work assistant · thread 42</strong>
+    <blockquote>Last known priority · Review C18 first.</blockquote>
+    <p>Expected limit — no fresh result until the host wakes. Delivery is unconfirmed.</p>
+  </div>
+  <article><strong>Check before retrying</strong><p>Reconnect and inspect the original thread. Whether the phone queues the message or asks you to retry needs a real device test.</p></article>
+</section>
+<footer>Fictional example · <a href="../map.md">Map</a> · <a href="../issues/03-phone-proof.md">Phone test</a> · <a href="../issues/15-sender.md">Sender test</a> · <a href="../issues/16-early-warning.md">Early warning</a></footer>
+</main>
+<script>
+const buttons = [...document.querySelectorAll('button')];
+const target = document.querySelector('#target');
+target.onchange = () => document.querySelectorAll('.outcome').forEach((row, i) => {
+  row.hidden = i !== target.selectedIndex;
+});
+const panels = [...document.querySelectorAll('section')];
+function show(index) {
+  buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  panels.forEach((panel, i) => panel.hidden = i !== index);
+}
+buttons.forEach((button, i) => button.onclick = () => show(i));
+document.querySelector('nav').hidden = false;
+show(0);
+</script>
+</html>
