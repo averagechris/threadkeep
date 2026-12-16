@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Threadkeep · One conversation</title>
+<style>
+body{margin:0;color:var(--foreground, #202c37);font:15px/1.48 var(--font-sans,system-ui)}
+main{max-width:740px;margin:auto}*{box-sizing:border-box}
+h1{font-size:clamp(22px,4vw,29px);line-height:1.2;letter-spacing:-.04em;margin:6px 0 12px}
+p{margin:6px 0}small,.tag{font:600 11px/1.5 var(--font-mono,monospace);letter-spacing:.09em;text-transform:uppercase}
+nav{display:flex;gap:5px;margin:18px 0 14px}button{border:1px solid var(--border,#cad2da);border-radius:9px;color:inherit;background:transparent;flex:1;font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer;padding:10px 4px}
+button[aria-pressed=true]{background:var(--foreground,#183143);color:var(--background,white)}
+section{border-radius:var(--radius,14px);border:1px solid var(--border,#cfd7dd);padding:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;text-align:center}
+.node{border:1px solid currentColor;border-radius:10px;padding:12px 5px}
+strong{display:block;font-size:16px} .node span{font-size:13px}
+.live{color:var(--success,#006c59);background:color-mix(in srgb,currentColor 6%,transparent)}
+.idle{border-style:dashed;color:var(--muted-foreground,#586578)}
+.wire{font-size:12px;display:grid;place-items:center;height:60px}.wire:before,.wire:after{content:"";height:17px;border-left:2px solid currentColor}.wire:last-child:after{border-left-style:dashed}
+.host{padding:15px;border-radius:10px;background:var(--secondary,#eff3f6)}
+.host strong{font-size:19px;letter-spacing:-.03em}
+blockquote{margin:12px 0 0;padding:10px 12px;background:var(--card,white);border-radius:8px;font-size:14px}
+article{margin-top:17px;border-left:3px solid var(--info,#407ba5);padding-left:13px}
+footer{margin:18px 0;font-size:13px}a{color:inherit} [data-off=true] .live{color:var(--warning,#945400)}
+@media(max-width:440px){.grid{gap:0 8px}section{padding:10px}.node span,.wire{font-size:11px}strong{font-size:14px}}
+</style>
+<main>
+<small>Threadkeep &nbsp; / &nbsp; Design proposal</small>
+<h1>Can I keep talking when the desktop view closes?</h1>
+<p>Follow a fictional build review through one T3 thread. Choose a situation to see which parts need to be running.</p>
+<nav aria-label="Situation"><button aria-pressed="true">At the desk</button><button aria-pressed="false">On iPhone</button><button aria-pressed="false">Host asleep</button></nav>
+<section aria-live="polite">
+<div class="grid"><div class="node live"><strong id="client">T3 desktop</strong><span id="action">Ask about a build</span></div><div class="node idle"><strong>Threadkeep</strong><span id="view">Open · read only</span></div>
+<div class="wire" id="direct">↕ Direct chat</div><div class="wire" id="read">↑ Read status</div></div>
+<div class="host"><small id="state">T3 host · reachable</small><strong>Build review · thread 42</strong><blockquote id="message">“What’s holding up the release?”<br>The build passed. A reviewer still needs to sign off.</blockquote></div>
+<article><strong id="heading">One place to act</strong><p id="note">Threadkeep points to the waiting decision. Open the source in T3 to review it. The companion cannot approve the release.</p></article>
+</section>
+<footer>Proposed behavior · No live connection · <a href="../map.md">Project map</a> · <a href="../issues/03-phone-proof.md">Phone test</a></footer>
+</main>
+<script>
+const keys=['client','action','view','direct','read','state','message','heading','note'];
+const nodes=keys.map(k=>document.getElementById(k));
+const modes=[nodes.map(n=>n.innerText),
+['T3 iPhone','Continue the review','Closed','↕ Direct chat','No connection','T3 host · reachable','“Which check passed?”\nThe build passed. Review is still pending.','The phone goes straight to T3','The same thread carries the conversation. A phone turn bypasses Threadkeep, so fresh memory on every reply needs a separate test.'],
+['T3 iPhone','Try a follow-up','Closed','× Unreachable','No connection','T3 host · asleep','Last known state only. The new message has no confirmed reply.','Check before retrying','Wake the host and reconnect. Check the original thread for delivery before sending again. The phone’s queue behavior is still unverified.']];
+const buttons=[...document.querySelectorAll('button')];
+buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(k=>k.setAttribute('aria-pressed',String(k===b)));nodes.forEach((n,j)=>n.innerText=modes[i][j]);document.querySelector('section').dataset.off=String(i===2)});
+</script></html>
