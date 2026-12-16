@@ -11,7 +11,7 @@ main { max-width:740px; margin:auto }
 h1 { font-size:clamp(22px,4vw,29px); line-height:1.18; letter-spacing:-.035em; margin:6px 0 12px }
 p { margin:5px 0 }
 small { font:600 11px/1.5 var(--font-mono,monospace); letter-spacing:.085em; text-transform:uppercase }
-nav:not([hidden]) { display:flex; gap:5px; margin:18px 0 14px }
+nav:not([hidden]) { display:grid; grid-template-columns:repeat(6,1fr); gap:5px; margin:18px 0 14px }
 button { border:1px solid var(--border,#cad2da); border-radius:9px; color:inherit; background:transparent; flex:1; font:inherit; font-weight:600; font-size:14px; cursor:pointer; padding:10px 3px }
 button[aria-pressed=true] { background:var(--foreground,#183143); color:var(--background,white) }
 section { border-radius:var(--radius,14px); border:1px solid var(--border,#cfd7dd); padding:16px }
@@ -30,19 +30,51 @@ article { margin-top:17px; min-height:94px; border-left:3px solid var(--info,#40
 
 footer { margin:16px 0; font-size:13px }
 a { color:inherit }
+@media(max-width:520px) { nav:not([hidden]) { grid-template-columns:repeat(3,1fr) } }
 @media(max-width:440px) { .grid { gap:0 7px } section { padding:10px } .node span,.link { font-size:12px } strong,button { font-size:13px } }
 </style>
 <main>
 <small>Threadkeep &nbsp; / &nbsp; Design proposal</small>
 <h1>One conversation, wherever you reply</h1>
-<p>Follow a fictional morning across the Mac, iPhone and a scheduled team update.</p>
+<p>Try changing one fact about a fictional demo. Should the assistant interrupt you?</p>
 <nav hidden aria-label="Situation">
-  <button aria-pressed="true">Mac</button>
+  <button aria-pressed="true">Heads-up</button>
+  <button aria-pressed="false">Mac</button>
   <button aria-pressed="false">iPhone</button>
   <button aria-pressed="false">Events</button>
   <button aria-pressed="false">Publish</button>
   <button aria-pressed="false">Asleep</button>
 </nav>
+<section>
+  <div class="grid">
+    <div class="node"><strong>10:00 · Client demo</strong><span>You promised to show saved filters in preview.</span></div>
+    <div class="node"><strong>09:18 · Untagged PR</strong><span>A rollback disabled saved filters in one environment.</span></div>
+  </div>
+  <div class="link" style="text-align:center">↓ Check the actual deployment</div>
+  <div class="host">
+    <label for="target"><strong>Where did the rollback land?</strong></label>
+    <select id="target" style="font:inherit;padding:7px;width:100%;margin-top:8px;color:inherit;background:var(--card,white);border:1px solid var(--border,#bcc7cc);border-radius:6px">
+      <option>Preview · the demo environment</option>
+      <option>Training · a different environment</option>
+      <option>Preview · the demo was canceled</option>
+    </select>
+    <div aria-live="polite">
+      <div class="outcome">
+        <article><strong>09:20 · Alert privately</strong>
+          <blockquote>“The preview rollback disabled saved filters for your 10:00 demo. You have 30 minutes to switch to the recording.”</blockquote>
+          <p>Evidence in the private thread · demo invite, earlier chat and deployment record.</p>
+        </article>
+      </div>
+      <div class="outcome" hidden>
+        <article><strong>Stay quiet</strong><p>The feature name matches, but the preview tenant is unaffected. There is no reason to change the demo.</p></article>
+      </div>
+      <div class="outcome" hidden>
+        <article><strong>Drop the warning</strong><p>The rollback is real. The meeting is off, so the recording deadline no longer matters.</p></article>
+      </div>
+    </div>
+  </div>
+  <p><small>Private alert only</small><br>No one tagged you. No team message was sent. The test is whether you still have time to choose.</p>
+</section>
 <section>
   <div class="grid">
     <div class="node"><strong>Threadkeep · Mac</strong><span>“Track review B42.”</span></div>
@@ -108,10 +140,14 @@ a { color:inherit }
   </div>
   <article><strong>Check before retrying</strong><p>Reconnect and inspect the original thread. Whether the phone queues the message or asks you to retry needs a real device test.</p></article>
 </section>
-<footer>Fictional example · <a href="../map.md">Map</a> · <a href="../issues/03-phone-proof.md">Phone test</a> · <a href="../issues/15-sender.md">Sender test</a></footer>
+<footer>Fictional example · <a href="../map.md">Map</a> · <a href="../issues/03-phone-proof.md">Phone test</a> · <a href="../issues/15-sender.md">Sender test</a> · <a href="../issues/16-early-warning.md">Early warning</a></footer>
 </main>
 <script>
 const buttons = [...document.querySelectorAll('button')];
+const target = document.querySelector('#target');
+target.onchange = () => document.querySelectorAll('.outcome').forEach((row, i) => {
+  row.hidden = i !== target.selectedIndex;
+});
 const panels = [...document.querySelectorAll('section')];
 function show(index) {
   buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));

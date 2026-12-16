@@ -1,6 +1,6 @@
 # Threadkeep
 
-Keep one work assistant in an ordinary T3 Code thread. Chat in a separate Mac window, continue on iPhone and get current priorities without asking for a refresh. The plan also covers mentions, incoming reviews and a scheduled update to one chosen destination.
+Keep one work assistant in an ordinary T3 Code thread. Chat in a separate Mac window, continue on iPhone and get current priorities without asking for a refresh. Threadkeep should notice when an untagged change affects your plans and warn you while you can still act. The plan also covers direct requests and a scheduled update to one chosen destination.
 
 **Discovery only.** This repository contains a plan and a pinned Rust development shell. There is no running assistant, installer or connection to your T3 data.
 
