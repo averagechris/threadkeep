@@ -27,6 +27,7 @@ strong { display:block; font-size:16px }
 .asleep { outline:2px dashed var(--warning,#945400) }
 blockquote { margin:10px 0 0; padding:10px 12px; background:var(--card,white); border-radius:8px; font-size:14px }
 article { margin-top:17px; min-height:94px; border-left:3px solid var(--info,#407ba5); padding-left:13px }
+details { margin:14px 0 } summary { cursor:pointer; font-weight:600 }
 footer { margin:16px 0; font-size:13px }
 a { color:inherit }
 @media(max-width:440px) { .grid { gap:0 7px } section { padding:10px } .node span,.link { font-size:12px } strong,button { font-size:13px } }
@@ -34,7 +35,7 @@ a { color:inherit }
 <main>
 <small>Threadkeep &nbsp; / &nbsp; Design proposal</small>
 <h1>Can I keep talking when Threadkeep is closed?</h1>
-<p>Follow build B42 in one ordinary T3 thread. Only the last scenario takes the T3 host offline.</p>
+<p>Follow build B42 in one ordinary T3 thread. A review request can wake the assistant. A standing rule determines whether it may reply.</p>
 <nav hidden aria-label="Situation">
   <button aria-pressed="true">At the desk</button>
   <button aria-pressed="false">On iPhone</button>
@@ -79,6 +80,13 @@ a { color:inherit }
   </div>
   <article><strong>Check before retrying</strong><p>Reconnect and inspect the original thread. Whether the phone queues the message or asks you to retry needs a real device test.</p></article>
 </section>
+<details>
+  <summary>What if someone mentions the bot?</summary>
+  <p><b>1 · Notice.</b> A new mention asks for an update. The assistant checks that the request is still open, even if the desktop view is closed.</p>
+  <p><b>2 · Draft.</b> “B42 passed and still needs review.” A request alone gives no permission to post.</p>
+  <p><b>3 · Check.</b> A separate sender checks the latest rule for this account, action, content and destination. If the rule changed or cannot be checked, the draft stays private.</p>
+  <p>Only an exact match can proceed. This example simulates the decision. No message is sent. <a href="../issues/15-sender.md">See the test</a>.</p>
+</details>
 <footer>Fictional example · <a href="../map.md">Map</a> · <a href="../issues/03-phone-proof.md">Phone test</a> · <a href="../issues/11-note.md">Local note</a></footer>
 </main>
 <script>
