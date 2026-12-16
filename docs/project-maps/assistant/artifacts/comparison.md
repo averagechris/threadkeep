@@ -2,7 +2,7 @@
 
 Fictional exercise for [Desktop value](../issues/04-desktop.md). For each presentation, name the next action that needs a person and locate the supporting message. Time from reveal to answer.
 
-Use three sets of labels, B42 / B43 / B44, C12 / C13 / C14 and D70 / D71 / D72. Rotate which build is waiting, running and done. Give each set a different first presentation, then rotate formats for two more rounds. Hide the other presentations and the answer during each trial. Use the same information in all three formats. Treat learning effects as a limitation.
+Use three sets of labels, B42 / B43 / B44, C12 / C13 / C14 and D70 / D71 / D72. Reassign the waiting, running and done states each round so the correct answer changes. Vary the source message numbers too. Give each set a different first presentation, then rotate formats for two more rounds. Hide the other presentations and the answer during each trial. Use the same information in all three formats. Treat learning effects as a limitation.
 
 ### Conversation
 

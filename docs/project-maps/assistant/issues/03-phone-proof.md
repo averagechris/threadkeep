@@ -6,7 +6,7 @@ Blocked by: [Context expectations](05-context.md)
 
 ## Question
 
-What is the cheapest test that can rule out a separate companion?
+Can an iPhone continue the same assistant thread, with the chosen recall behavior, while Threadkeep is closed?
 
 ## Proposal
 
