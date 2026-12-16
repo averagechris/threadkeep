@@ -1,19 +1,17 @@
-# Desktop scope
+# Desktop value
 
-Type: research
-Status: resolved
+Type: prototype
+Status: open
 Blocked by: none
 
 ## Question
 
-What would justify a separate GUI over the existing T3 client?
+Can a desktop view help someone identify the next decision faster than reading the same note or T3 conversation?
+
+## Proposal
+
+Use the [fictional exercise](../artifacts/comparison.md) before writing a client. Compare a native conversation, a plain note and a compact list. Use matched examples in rotating order. Record time to name the right action and cite its source, plus errors. Ask which version the person would keep.
+
+For this pilot, require three correct answers in the list and a median time at least 10 seconds faster than the quicker baseline, with no extra errors. Stop at the note if the improvement is smaller or the person prefers the note. These are proposed product thresholds for one user, not statistical claims. No live data is needed.
 
 ## Answer
-
-Show a short list of outstanding commitments with source links. For example, a fictional build finishes while the user is away. On return the user sees what changed, which decision is waiting, and can jump to its original thread. Chat and approval actions stay in T3.
-
-First compare a static fixture with the normal thread view. A user should be able to identify the next decision and find its evidence without reading the entire transcript. If the native view already does that well, stop.
-
-Then prove a bounded read of one thread. Rebuild on reconnect from T3, deduplicate by stable IDs and show the last successful refresh. A missing source is unavailable, never complete. Do not infer a commitment or approval from arbitrary prose. Start with explicit user-selected follow-ups and native pending states. A source link can fall back to a thread locator if no supported deep link exists.
-
-Prefer a Rust process with a narrow typed adapter. Consider TypeScript if the upstream client materially reduces private protocol handling. Defer persistence, background processes and framework selection until the [compatibility decision](08-compatibility.md).

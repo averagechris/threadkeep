@@ -1,20 +1,23 @@
-# First experiment
+# Phone continuity
 
-Type: research
-Status: resolved
-Blocked by: none
+Type: prototype
+Status: open
+Blocked by: [Context expectations](05-context.md)
 
 ## Question
 
 What is the cheapest test that can rule out a separate companion?
 
-## Answer
+## Proposal
 
 Use the [access boundary](02-access.md). Record the T3 server, iOS app and provider versions, connection method, effective mode and outcome for each case. Use the normal remote pairing path. No Threadkeep process runs during this test.
 
 1. In the dedicated project, start a desktop thread about a fictional build. Ask for a unique reference. With the host awake and reachable, switch the phone to cellular, open that existing thread and ask a follow-up. Check the same thread identity on desktop, one request and one answer.
 2. Change an approved fixture note outside the transcript. Ask for its new value without giving it away. Repeat after reopening and after context compaction if supported. Record history continuity separately from fresh recall. An explicit reread is a different result from automatic recall.
-3. Disconnect the host before a send. Observe the phone, restore connectivity and inspect T3 history before retrying. Record whether the message was queued, rejected or ambiguous. Never assume delivery. Repeat with a running turn and a harmless approval prompt. Confirm the same pending state or record the gap.
-4. Reopen the desktop client. Confirm that it shows the phone exchange exactly once. Archive the test thread and verify how T3 reports its absence.
+3. Disconnect the host before a send. Observe the phone, restore connectivity and inspect T3 history before retrying. Record whether the message was queued, rejected or ambiguous. Never assume delivery. During a running turn, reconnect without sending. Confirm that the native clients agree on the run state.
+4. With a harmless approval pending, reconnect passively and check that it stays pending. Separately, test an explicit native response. In a fresh fixture, observe what sending a follow-up does. The [iPhone composer](https://github.com/pingdotgg/t3code/blob/v0.1.16/apps/mobile/src/features/threads/ThreadDetailScreen.tsx#L1429-L1464) can treat a send as feedback or a decline. Never use a chat message to test passive continuity.
+5. Reopen the desktop client. Confirm that it shows the phone exchange exactly once. Archive a separate test thread and verify how T3 reports its absence.
 
-Stop if the ordinary conversation splits or requires Threadkeep to stay open. If history works but recall or approvals fall short, narrow the promise or revisit the integration before building. Keep a redacted result table with no raw IDs or messages in the [compatibility decision](08-compatibility.md).
+Stop if the ordinary conversation splits or requires Threadkeep to stay open. If history works but recall or approvals fall short, narrow the promise or revisit the integration before building. Keep a redacted result table with no raw IDs or messages below. Require one exchange in the original thread, no unexplained duplicates, passive preservation of approvals and the chosen recall behavior. Mark unavailable checks unverified.
+
+## Answer
