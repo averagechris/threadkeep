@@ -35,8 +35,8 @@ a { color:inherit }
 </style>
 <main>
 <small>Threadkeep &nbsp; / &nbsp; Design proposal</small>
-<h1>One conversation, wherever you reply</h1>
-<p>Try changing one fact about a fictional demo. Should the assistant interrupt you?</p>
+<h1>When should your assistant interrupt you?</h1>
+<p>A change you weren’t tagged on could affect a client demo. Change the circumstances to see what the assistant should do.</p>
 <nav hidden aria-label="Situation">
   <button aria-pressed="true">Heads-up</button>
   <button aria-pressed="false">Mac</button>
@@ -48,28 +48,28 @@ a { color:inherit }
 <section>
   <div class="grid">
     <div class="node"><strong>10:00 · Client demo</strong><span>You promised to show saved filters in preview.</span></div>
-    <div class="node"><strong>09:18 · Untagged PR</strong><span>A rollback disabled saved filters in one environment.</span></div>
+    <div class="node"><strong>09:15 · Untagged PR</strong><span>A rollback merged. It could disable saved filters.</span></div>
   </div>
-  <div class="link" style="text-align:center">↓ Check the actual deployment</div>
+  <div class="link" style="text-align:center">↓ 09:18 · Check the deployment and calendar</div>
   <div class="host">
-    <label for="target"><strong>Where did the rollback land?</strong></label>
+    <label for="target"><strong>What did the assistant verify?</strong></label>
     <select id="target" style="font:inherit;padding:7px;width:100%;margin-top:8px;color:inherit;background:var(--card,white);border:1px solid var(--border,#bcc7cc);border-radius:6px">
-      <option>Preview · the demo environment</option>
-      <option>Training · a different environment</option>
-      <option>Preview · the demo was canceled</option>
+      <option>Preview affected · demo still on</option>
+      <option>Only training affected</option>
+      <option>Preview affected · demo canceled</option>
     </select>
     <div aria-live="polite">
       <div class="outcome">
         <article><strong>09:20 · Alert privately</strong>
-          <blockquote>“The preview rollback disabled saved filters for your 10:00 demo. You have 30 minutes to switch to the recording.”</blockquote>
+          <blockquote>“The preview rollback disabled saved filters for your 10:00 demo. You can switch to the recording until 09:50.”</blockquote>
           <p>Evidence in the private thread · demo invite, earlier chat and deployment record.</p>
         </article>
       </div>
       <div class="outcome" hidden>
-        <article><strong>Stay quiet</strong><p>The feature name matches, but the preview tenant is unaffected. There is no reason to change the demo.</p></article>
+        <article><strong>Stay quiet</strong><p>The feature name matches, but the demo environment is unaffected. There is no reason to change the demo.</p></article>
       </div>
       <div class="outcome" hidden>
-        <article><strong>Drop the warning</strong><p>The rollback is real. The meeting is off, so the recording deadline no longer matters.</p></article>
+        <article><strong>Drop the warning</strong><p>The rollback is real. The calendar shows the meeting was canceled, so the recording deadline no longer matters.</p></article>
       </div>
     </div>
   </div>
